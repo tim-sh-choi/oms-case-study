@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="layers.svg" type="image/svg+xml" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OMS • Modernizing a youth centre’s operations | Tim Choi</title>
+    <meta
+      name="description"
+      content="How Tim Choi migrated a youth centre from a legacy Windows application to a responsive web platform while staff worked in both systems."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <header id="top">
+      <nav class="wrap" aria-label="Main">
+        <a class="author" href="https://github.com/tim-sh-choi"
+          ><span aria-hidden="true">TC</span> Tim Choi</a
+        ><a href="#architecture">Architecture</a
+        ><a href="#migration">Migration</a><a href="#testing">Testing</a>
+      </nav>
+      <div class="wrap hero">
+        <div>
+          <small>Full-stack development &nbsp; / &nbsp; Case study</small>
+          <h1>OMS</h1>
+          <h2>Taking a youth centre’s operations online</h2>
+          <p>
+            I replaced a Windows application over 20 years old with a web
+            platform that staff can use from any location. During the switch,
+            they could work in either system.
+          </p>
+          <a class="cta" href="#migration"
+            >Try the migration demo <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <img
+          src="layers.svg"
+          alt="Exploded view of the OMS interface, application logic and database layers."
+        />
+      </div>
+    </header>
+    <main>
+      <section class="wrap chapter">
+        <div>
+          <small>01 &nbsp; / &nbsp; The brief</small>
+          <h2>One centre, two problems</h2>
+        </div>
+        <div>
+          <p class="intro">
+            Staff needed an office PC to manage memberships, events and
+            accounts. They also relied on spreadsheets and paper forms for shift
+            planning and leave.
+          </p>
+          <p>
+            As the sole developer, I gathered requirements from staff at Cheung
+            Chau Rural Committee Integrated Youth Centre (CCIYC), designed the
+            application and deployed it. I continue to maintain it. The centre’s
+            public website is separate. Only staff use OMS.
+          </p>
+          <dl>
+            <div>
+              <dt>4,000–5,000</dt>
+              <dd>Estimated current and historical member records</dd>
+            </div>
+            <div>
+              <dt>10+ hours</dt>
+              <dd>
+                Estimated weekly time saved per staff member on scheduling and
+                leave
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="paper" id="architecture">
+        <div class="wrap chapter">
+          <div>
+            <small>02 &nbsp; / &nbsp; Architecture</small>
+            <h2>From screen to database</h2>
+            <p>
+              I separated the interface from rules for eligibility, reporting
+              and scheduling. That lets me test a rule without opening a
+              browser.
+            </p>
+          </div>
+          <div>
+            <figure aria-label="Logical architecture">
+              <div class="node">
+                <b>Staff browser</b>Vue 3 · Quasar · Apollo Client
+              </div>
+              <div class="branches">
+                <div>
+                  <span>Queries &amp; updates</span>
+                  <div class="node"><b>GraphQL</b>Hasura</div>
+                </div>
+                <div>
+                  <span>Server operations</span>
+                  <div class="node"><b>Cloud Functions</b>Node.js</div>
+                </div>
+              </div>
+              <div class="node base">
+                <b>Microsoft SQL Server</b>Memberships · Events · Finance
+              </div>
+              <figcaption>
+                Logical view. Firebase Authentication identifies staff across
+                both paths. Arrows show the direction of requests.
+              </figcaption>
+            </figure>
+            <h3>Why two paths?</h3>
+            <p>
+              Apollo handles routine queries, updates and subscriptions through
+              GraphQL. For operations such as financial reconciliation, server
+              functions validate the request and assemble results from multiple
+              records.
+            </p>
+            <h3>Where the rules live</h3>
+            <p>
+              Two event reports can use the same registration data but classify
+              participants differently. Shared code prepares the rows once. Each
+              report applies its own rules, keeping those differences visible
+              and testable.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="migration" class="wrap chapter">
+        <div>
+          <small>03 &nbsp; / &nbsp; Migration</small>
+          <h2>Two systems,<br />one record</h2>
+          <p>
+            For the first few months, staff continued to use Smart Membership
+            alongside OMS. I built automatic bidirectional synchronization so
+            changes made in either application reached the other.
+          </p>
+        </div>
+        <div>
+          <p class="intro">
+            Imagine a staff member changing a workshop registration while a
+            colleague still uses the older application.
+          </p>
+          <p>
+            Change the registration status on either side to see the result.
+          </p>
+          <div class="demo">
+            <small>Simulation &nbsp; / &nbsp; Workshop 014</small>
+            <div class="pair">
+              <label
+                >Smart Membership<select id="legacy" disabled>
+                  <option>Registered</option>
+                  <option>Waitlisted</option>
+                  <option>Cancelled</option>
+                </select></label
+              >
+              <span aria-hidden="true">⇄</span>
+              <label
+                >OMS<select id="oms" disabled>
+                  <option>Registered</option>
+                  <option>Waitlisted</option>
+                  <option>Cancelled</option>
+                </select></label
+              >
+            </div>
+            <div class="result">
+              <output for="legacy oms" aria-live="polite"
+                >Both systems show Registered.</output
+              ><button type="button" disabled>Reset</button>
+            </div>
+          </div>
+          <noscript>Enable JavaScript to change the sample status.</noscript>
+          <p class="note">
+            This browser-only illustration uses fictional data. It demonstrates
+            the outcome of synchronization and omits production timing,
+            transport and conflict handling.
+          </p>
+        </div>
+      </section>
+      <section id="testing" class="paper">
+        <div class="wrap chapter">
+          <div>
+            <small>04 &nbsp; / &nbsp; Verification</small>
+            <h2>Testing the rules</h2>
+          </div>
+          <div>
+            <p class="intro">
+              The most useful tests exercise decisions that affect what staff
+              can do and what appears in a report.
+            </p>
+            <details open>
+              <summary>Financial reconciliation</summary>
+              <p>
+                Vitest tests check that the service rejects invalid periods
+                before querying, reads posted ledger entries and handles missing
+                supporting evidence.
+              </p>
+            </details>
+            <details>
+              <summary>Voucher permissions</summary>
+              <p>
+                Separate permissions govern review and submission. I test
+                administrative rules and recovery paths so a change to one
+                operation can be checked independently.
+              </p>
+            </details>
+            <details>
+              <summary>Database integration</summary>
+              <p>
+                Integration tests exercise bank reconciliation and cheque
+                workflows against a test database. This checks how the
+                application and database work together beyond individual
+                JavaScript functions.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <strong>Tim Choi</strong>
+          <p>Full-stack web developer · Calgary, Canada</p>
+        </div>
+        <a href="https://github.com/tim-sh-choi/oms-case-study"
+          >Case study source ↗</a
+        ><a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

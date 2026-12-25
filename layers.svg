@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 550" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#799caa" opacity=".42"/></pattern>
+<g id="plane"><path d="M42 140 282 20 522 140 282 260Z" fill="currentColor"/><path d="M42 140v12l240 120 240-120v-12L282 260Z" fill="#102b3c"/><path d="M282 260v12"/></g>
+<g id="db" stroke="#89f0ce" stroke-width="2"><path d="M-42 0v49a42 19 0 0 0 84 0V0" fill="#14394a"/><path d="M-42 17a42 19 0 0 0 84 0m-84 16a42 19 0 0 0 84 0"/><ellipse rx="42" ry="19" fill="#295566"/></g>
+</defs>
+<rect width="560" height="550" fill="url(#dots)"/>
+<g stroke="#85b4c3" stroke-dasharray="5 6"><path d="M42 140v254M522 140v254M282 260v255M282 20v214"/></g>
+<g stroke="#80dfc3" stroke-width="1.6">
+<use href="#plane" y="247" color="#143546"/>
+<path d="M160 390 282 451 404 390M282 451v-61"/>
+<use href="#db" x="167" y="335"/><use href="#db" x="397" y="335"/><use href="#db" x="282" y="390"/>
+<use href="#plane" y="126" color="#1c4656"/>
+<g transform="matrix(1 .5 -1 .5 282 163)" stroke-width="2">
+<path d="M28 106h158m-116 0v70h110M120 16v168M170 105V50H54" stroke-dasharray="6 6"/>
+<g fill="#112939"><rect x="18" y="18" width="62" height="62" rx="12"/><rect x="130" y="18" width="62" height="62" rx="12"/><rect x="18" y="128" width="62" height="62" rx="12"/><rect x="130" y="128" width="62" height="62" rx="12"/></g>
+<g stroke-width="5"><circle cx="49" cy="49" r="13"/><path d="M149 47l10 10 16-19m-140 122h28m-14-14v28m98-23h28m-28 14h28"/></g></g>
+<use href="#plane" color="#9df2d7"/>
+<g transform="matrix(1 .5 -1 .5 282 34)" stroke="#123346" stroke-width="2">
+<rect width="212" height="212" rx="8" fill="#e9fff6"/>
+<path d="M0 26H212M47 26V212"/>
+<path stroke-width="6" d="M13 13h1m11 0h1m11 0h1M14 49h18M14 67h18M14 85h12M65 48h68"/>
+<g fill="#99efd4"><rect x="65" y="66" width="128" height="67" rx="4"/><rect x="65" y="151" width="30" height="41" rx="3"/></g>
+<path d="M65 84h128m-128 16h128M65 116h128M90 66v67m26-67v67m26-67v67m26-67v67" stroke-width="1"/>
+<path stroke-width="6" d="M111 161h78m-78 16h49"/><path d="M90 85h26v15H90zm52 16h26v15h-26Z" fill="#123346"/>
+</g></g>
+<g font-family="monospace" font-weight="bold" font-size="14" fill="#b4fbe5" letter-spacing="2">
+<text x="28" y="39">01 / UI</text><text x="388" y="531">03 / DATA</text><text x="347" y="55">02 / LOGIC</text></g>
+<path d="M28 49h70l50 25m291-9 66 33v159l-36 18m-86 234 61-31v-50" stroke="#c0ffed"/>
+</svg>
