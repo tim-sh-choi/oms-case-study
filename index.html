@@ -7,7 +7,7 @@
     <title>OMS • Modernizing a youth centre’s operations | Tim Choi</title>
     <meta
       name="description"
-      content="How Tim Choi migrated a youth centre from a legacy Windows application to a responsive web platform while staff worked in both systems."
+      content="Tim Choi’s OMS case study covers a custom bilingual headless CMS, shared GraphQL backend and phased migration from a legacy Windows system."
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="demo.js"></script>
@@ -17,7 +17,7 @@
       <nav class="wrap" aria-label="Main">
         <a class="author" href="https://github.com/tim-sh-choi"
           ><span aria-hidden="true">TC</span> Tim Choi</a
-        ><a href="#architecture">Architecture</a
+        ><a href="#architecture">Architecture</a><a href="#cms">CMS</a
         ><a href="#migration">Migration</a><a href="#testing">Testing</a>
       </nav>
       <div class="wrap hero">
@@ -55,8 +55,9 @@
           <p>
             As the sole developer, I gathered requirements from staff at Cheung
             Chau Rural Committee Integrated Youth Centre (CCIYC), designed the
-            application and deployed it. I continue to maintain it. The centre’s
-            public website is separate. Only staff use OMS.
+            application and deployed it. I continue to maintain it. Only staff
+            use OMS. I also built the centre’s public website, which reads
+            published content from the same backend.
           </p>
           <dl>
             <div>
@@ -124,61 +125,141 @@
           </div>
         </div>
       </section>
-      <section id="migration" class="wrap chapter">
+      <section id="cms" class="wrap chapter">
         <div>
-          <small>03 &nbsp; / &nbsp; Migration</small>
-          <h2>Two systems,<br />one record</h2>
+          <small>03 &nbsp; / &nbsp; Headless CMS</small>
+          <h2>One backend, two audiences</h2>
           <p>
-            For the first few months, staff continued to use Smart Membership
-            alongside OMS. I built automatic bidirectional synchronization so
-            changes made in either application reached the other.
+            I built a custom headless content management system inside OMS.
+            Staff manage articles, news, photo galleries and facility
+            information. The centre’s public Vue application controls how
+            visitors see that content.
           </p>
         </div>
         <div>
           <p class="intro">
-            Imagine a staff member changing a workshop registration while a
-            colleague still uses the older application.
+            An editor can prepare a story in English and Traditional Chinese in
+            OMS. Visitors can read the published story without access to the
+            staff application.
           </p>
+          <figure aria-label="Content publishing architecture">
+            <div class="branches audiences">
+              <div>
+                <div class="node"><b>OMS</b>Staff editors</div>
+                <span>Edit and publish</span>
+              </div>
+              <div>
+                <div class="node"><b>Public website</b>Visitors</div>
+                <span>Read published content</span>
+              </div>
+            </div>
+            <div class="node policy">
+              <b>Hasura GraphQL</b>Role-based permissions via custom JWT claims
+            </div>
+            <div class="node base">
+              <b>Microsoft SQL Server</b>Shared content data
+            </div>
+            <figcaption>
+              Both applications send requests to the same API. Hasura uses
+              custom claims in JSON Web Tokens (JWTs) to apply different
+              permissions to staff and public requests.
+            </figcaption>
+          </figure>
+          <h3>Publishing in two languages</h3>
           <p>
-            Change the registration status on either side to see the result.
+            I used Vue I18n for interface labels and local date formats. The
+            site remembers the visitor’s language preference. Vitest tests check
+            that changing the language updates translated labels and saves the
+            selection.
           </p>
-          <div class="demo">
-            <small>Simulation &nbsp; / &nbsp; Workshop 014</small>
-            <div class="pair">
+          <div class="demo" id="publishing" hidden>
+            <small>Simulation &nbsp; / &nbsp; News desk</small>
+            <div class="controls">
               <label
-                >Smart Membership<select id="legacy" disabled>
-                  <option>Registered</option>
-                  <option>Waitlisted</option>
-                  <option>Cancelled</option>
+                >Staff publishing status<select id="visibility">
+                  <option>Draft</option>
+                  <option>Published</option>
                 </select></label
               >
-              <span aria-hidden="true">⇄</span>
               <label
-                >OMS<select id="oms" disabled>
-                  <option>Registered</option>
-                  <option>Waitlisted</option>
-                  <option>Cancelled</option>
+                >Visitor language<select id="language">
+                  <option value="en">English</option>
+                  <option value="zh-HK">繁體中文</option>
                 </select></label
               >
             </div>
-            <div class="result">
-              <output for="legacy oms" aria-live="polite"
-                >Both systems show Registered.</output
-              ><button type="button" disabled>Reset</button>
+            <div class="reader">
+              <small>Public preview</small>
+              <div role="status" aria-live="polite" aria-atomic="true">
+                <strong id="article"></strong>
+                <div id="copy"></div>
+              </div>
             </div>
           </div>
-          <noscript>Enable JavaScript to change the sample status.</noscript>
           <p class="note">
-            This browser-only illustration uses fictional data. It demonstrates
-            the outcome of synchronization and omits production timing,
-            transport and conflict handling.
+            This fictional article stays in your browser. The demo illustrates
+            the publishing workflow. In production, the API enforces access
+            permissions.
           </p>
         </div>
       </section>
-      <section id="testing" class="paper">
+      <div class="paper">
+        <section id="migration" class="wrap chapter">
+          <div>
+            <small>04 &nbsp; / &nbsp; Migration</small>
+            <h2>Two systems,<br />one record</h2>
+            <p>
+              For the first few months, staff continued to use Smart Membership
+              alongside OMS. I built automatic bidirectional synchronization so
+              changes made in either application reached the other.
+            </p>
+          </div>
+          <div>
+            <p class="intro">
+              Imagine a staff member changing a workshop registration while a
+              colleague still uses the older application.
+            </p>
+            <p>
+              Change the registration status on either side to see the result.
+            </p>
+            <div class="demo">
+              <small>Simulation &nbsp; / &nbsp; Workshop 014</small>
+              <div class="pair">
+                <label
+                  >Smart Membership<select id="legacy" disabled>
+                    <option>Registered</option>
+                    <option>Waitlisted</option>
+                    <option>Cancelled</option>
+                  </select></label
+                >
+                <span aria-hidden="true">⇄</span>
+                <label
+                  >OMS<select id="oms" disabled>
+                    <option>Registered</option>
+                    <option>Waitlisted</option>
+                    <option>Cancelled</option>
+                  </select></label
+                >
+              </div>
+              <div class="result">
+                <output for="legacy oms" aria-live="polite"
+                  >Both systems show Registered.</output
+                ><button type="button" disabled>Reset</button>
+              </div>
+            </div>
+            <noscript>Enable JavaScript to change the sample status.</noscript>
+            <p class="note">
+              This browser-only illustration uses fictional data. It
+              demonstrates the outcome of synchronization and omits production
+              timing, transport and conflict handling.
+            </p>
+          </div>
+        </section>
+      </div>
+      <section id="testing">
         <div class="wrap chapter">
           <div>
-            <small>04 &nbsp; / &nbsp; Verification</small>
+            <small>05 &nbsp; / &nbsp; Verification</small>
             <h2>Testing the rules</h2>
           </div>
           <div>
